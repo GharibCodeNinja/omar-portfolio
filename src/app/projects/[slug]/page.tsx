@@ -9,7 +9,6 @@ import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
 import { ScrollProgress } from "@/components/layout/ScrollProgress";
 import { Tag } from "@/components/ui/Tag";
-import { Button } from "@/components/ui/Button";
 import { ProjectVisual } from "@/components/projects/ProjectVisual";
 import { SpectoVisual } from "@/components/projects/SpectoVisual";
 import { ProjectLinks } from "@/components/projects/ProjectLinks";
