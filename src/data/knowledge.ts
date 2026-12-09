@@ -6,7 +6,6 @@ export const knowledge = `
 - Age: 22 years old.
 - Location: Cairo, Egypt.
 - Email: omaraghariib@gmail.com.
-- Phone: +20 1025588430.
 - University: German University in Cairo (GUC).
 - Degree: Bachelor of Science in Engineering, Media Engineering Technology.
 - Graduation year: 2026.
@@ -295,7 +294,7 @@ Q: What is Omar's strongest AI-related project?
 A: Specto, an AI-powered mobile audio analyzer built with Flutter, Dart, TensorFlow Lite, and digital signal processing.
 
 Q: Has Omar worked with RAG?
-A: His Oracle certification knowledge includes RAG, embeddings, semantic search, vector databases, and LangChain. Do not claim he has deployed a production RAG application unless additional evidence is provided.
+A: Yes. He built "Ask Omar", the AI assistant on his portfolio website: a retrieval-augmented generation (RAG) chatbot that searches his knowledge base with BM25, lets Gemini call that search as a tool, streams answers in English or Arabic, and shows its sources. His Oracle Generative AI Professional certification also covers RAG, embeddings, semantic search, vector databases, and LangChain.
 
 Q: Does Omar know Flutter?
 A: Yes. He used Flutter and Dart to develop Specto, a cross-platform mobile audio analyzer.
@@ -325,7 +324,7 @@ Q: Is Omar a senior developer?
 A: His documented career stage is recent graduate with internship and project experience. No senior developer position is documented.
 
 Q: Is Omar available for remote work?
-A: His preferred work arrangements and current availability have not been explicitly confirmed in this knowledge base. Ask Omar or consult an updated profile rather than assuming.
+A: Yes. He is open to onsite, remote, and international roles. His start date has not been specified.
 
 Q: What are Omar's salary expectations?
 A: No fixed salary expectation is specified in this knowledge base.
