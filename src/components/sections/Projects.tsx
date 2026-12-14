@@ -6,14 +6,14 @@ import { Lock } from "lucide-react";
 import { otherProjects, projectFilters, projects, type ProjectCategory } from "@/data/site";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { ProjectCard } from "@/components/projects/ProjectCard";
-import { SpectoFlagship } from "@/components/projects/SpectoFlagship";
+import { FlagshipCard } from "@/components/projects/FlagshipCard";
 import { cn } from "@/lib/utils";
 
 export function Projects() {
   const [filter, setFilter] = useState<"all" | ProjectCategory>("all");
 
   const list = projects.filter((p) => filter === "all" || p.category === filter);
-  const featured = list.find((p) => p.featured);
+  const featured = list.filter((p) => p.featured);
   const rest = list.filter((p) => !p.featured);
 
   return (
@@ -49,9 +49,9 @@ export function Projects() {
       </p>
 
       <AnimatePresence mode="popLayout">
-        {featured && (
+        {featured.map((p, i) => (
           <motion.div
-            key={featured.slug}
+            key={p.slug}
             layout
             initial={{ opacity: 0, y: 12 }}
             animate={{ opacity: 1, y: 0 }}
@@ -59,9 +59,9 @@ export function Projects() {
             transition={{ duration: 0.3 }}
             className="mb-6"
           >
-            <SpectoFlagship project={featured} />
+            <FlagshipCard project={p} reverse={i % 2 === 1} />
           </motion.div>
-        )}
+        ))}
       </AnimatePresence>
 
       <motion.div layout className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">

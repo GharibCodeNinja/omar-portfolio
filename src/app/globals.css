@@ -160,3 +160,31 @@ section[id] {
     transition-duration: 0.01ms !important;
   }
 }
+
+/* Tender Classifier flagship animation */
+@keyframes tv-fly {
+  0% { transform: translate(64px, 130px) scale(0.6); opacity: 0; }
+  15% { opacity: 1; }
+  45% { transform: translate(196px, 130px) scale(1); opacity: 1; }
+  55%, 100% { transform: translate(230px, 130px) scale(0.4); opacity: 0; }
+}
+.tv-fly { animation: tv-fly 2.4s ease-in-out both; }
+@keyframes tv-scan {
+  0% { transform: translateY(0); opacity: 0; }
+  20% { opacity: 1; }
+  100% { transform: translateY(150px); opacity: 0; }
+}
+.tv-scan { animation: tv-scan 1.2s 0.4s ease-in-out both; }
+@keyframes tv-pop {
+  0%, 40% { opacity: 0; transform: translateY(6px); }
+  60%, 100% { opacity: 1; transform: translateY(0); }
+}
+.tv-pop { animation: tv-pop 1.4s ease-out both; }
+@keyframes tv-xls {
+  0%, 65% { opacity: 0; }
+  80%, 100% { opacity: 1; }
+}
+.tv-xls { animation: tv-xls 2.2s ease-out both; }
+@media (prefers-reduced-motion: reduce) {
+  .tv-fly, .tv-scan, .tv-pop, .tv-xls { animation: none; }
+}

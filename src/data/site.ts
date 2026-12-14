@@ -147,6 +147,38 @@ export const skillGroups = [
 
 export const projects: Project[] = [
   {
+    slug: "tender-classifier",
+    name: "Tender Classifier",
+    tagline: "AI Agent for Bid Triage",
+    category: "ai-agents",
+    categoryLabel: "AI Agents / Full-Stack",
+    featured: true,
+    overview:
+      "An AI agent built at PIS for a client, 2B, that triages incoming tenders end to end. Tenders arrive by email as Arabic or English PDFs; the agent classifies each one, extracts the bid data, routes it to the right category owner in a 30-person team, and emails them a pre-filled Excel questionnaire. Everything shows up live on a Next.js dashboard, with zero manual sorting.",
+    tech: ["Python", "Pydantic AI", "Gemini", "FastAPI", "Next.js", "Tailwind CSS", "Vercel", "GitHub Actions"],
+    highlights: [
+      "Fully automatic email intake: a GitHub Actions schedule checks the shared inbox every 5 minutes and every PDF becomes a tender on the dashboard",
+      "Pydantic AI agent with structured outputs and tool calling: classifies the tender and extracts scope, items, dates, bonds and eligibility, checking items against the client's catalog",
+      "Hallucination guard: every extracted fact must quote the tender verbatim, and the agent is forced to retry when a quote is invented",
+      "Deterministic routing in code (not by the LLM) to the category owner in a 30-person team; low-confidence tenders go to the bid office",
+      "Auto-filled Excel questionnaire (openpyxl) and a one-page summary, emailed to the owner of that category",
+      "Model fallback to lighter models when the main one is busy, plus evals against a rule-based baseline",
+      "Deployed on Vercel: Next.js dashboard and FastAPI backend, with tenders and files kept in private Vercel Blob storage",
+    ],
+    challenges: [
+      "Stopping the model from inventing facts in a business document, solved with verbatim evidence checks and automatic retries.",
+      "Running a fully automatic email pipeline on free hosting, with no always-on server, by triggering inbox checks from a GitHub Actions schedule.",
+      "Keeping decisions explainable: the LLM only extracts, while routing rules live in a config file the business can edit.",
+    ],
+    learned: [
+      "Designing a production AI agent around structured outputs, tool calling and validators instead of free-form chat.",
+      "Measuring an agent with evals against a simple baseline before trusting it with real work.",
+      "Turning a client's manual workflow, discussed in client meetings, into an automated system they can see working live.",
+    ],
+    github: "https://github.com/GharibCodeNinja/tender-classifier-AI-AGENT",
+    demo: "https://tender-classifier.vercel.app",
+  },
+  {
     slug: "specto",
     name: "Specto",
     tagline: "AI-Powered Mobile Audio Analyzer",
@@ -177,37 +209,6 @@ export const projects: Project[] = [
     // images: ["/projects/specto/home.png", "/projects/specto/spectrogram.png"],
     images: ["/projects/specto/app-image1.png"],
     videos: [],
-  },
-  {
-    slug: "tender-classifier",
-    name: "Tender Classifier",
-    tagline: "AI Agent for Bid Triage",
-    category: "ai-agents",
-    categoryLabel: "AI Agents / Full-Stack",
-    overview:
-      "An AI agent built at PIS for a client, 2B, that triages incoming tenders end to end. Tenders arrive by email as Arabic or English PDFs; the agent classifies each one, extracts the bid data, routes it to the right category owner in a 30-person team, and emails them a pre-filled Excel questionnaire. Everything shows up live on a Next.js dashboard, with zero manual sorting.",
-    tech: ["Python", "Pydantic AI", "Gemini", "FastAPI", "Next.js", "Tailwind CSS", "Vercel", "GitHub Actions"],
-    highlights: [
-      "Fully automatic email intake: a GitHub Actions schedule checks the shared inbox every 5 minutes and every PDF becomes a tender on the dashboard",
-      "Pydantic AI agent with structured outputs and tool calling: classifies the tender and extracts scope, items, dates, bonds and eligibility, checking items against the client's catalog",
-      "Hallucination guard: every extracted fact must quote the tender verbatim, and the agent is forced to retry when a quote is invented",
-      "Deterministic routing in code (not by the LLM) to the category owner in a 30-person team; low-confidence tenders go to the bid office",
-      "Auto-filled Excel questionnaire (openpyxl) and a one-page summary, emailed to the owner of that category",
-      "Model fallback to lighter models when the main one is busy, plus evals against a rule-based baseline",
-      "Deployed on Vercel: Next.js dashboard and FastAPI backend, with tenders and files kept in private Vercel Blob storage",
-    ],
-    challenges: [
-      "Stopping the model from inventing facts in a business document, solved with verbatim evidence checks and automatic retries.",
-      "Running a fully automatic email pipeline on free hosting, with no always-on server, by triggering inbox checks from a GitHub Actions schedule.",
-      "Keeping decisions explainable: the LLM only extracts, while routing rules live in a config file the business can edit.",
-    ],
-    learned: [
-      "Designing a production AI agent around structured outputs, tool calling and validators instead of free-form chat.",
-      "Measuring an agent with evals against a simple baseline before trusting it with real work.",
-      "Turning a client's manual workflow, discussed in client meetings, into an automated system they can see working live.",
-    ],
-    github: "https://github.com/GharibCodeNinja/tender-classifier-AI-AGENT",
-    demo: "https://tender-classifier.vercel.app",
   },
   {
     slug: "rafiki",

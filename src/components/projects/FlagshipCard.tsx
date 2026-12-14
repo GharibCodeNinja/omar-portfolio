@@ -2,22 +2,40 @@ import Image from "next/image";
 import Link from "next/link";
 import { ArrowUpRight, Check } from "lucide-react";
 import type { Project } from "@/data/site";
+import { cn } from "@/lib/utils";
 import { Tag } from "@/components/ui/Tag";
 import { SpectoVisual } from "./SpectoVisual";
+import { TenderVisual } from "./TenderVisual";
 import { ProjectLinks } from "./ProjectLinks";
 
-export function SpectoFlagship({ project }: { project: Project }) {
+/** Per-project hero art and chips for flagship cards. */
+const flagshipArt: Record<string, { chips: string[]; Visual: (p: { className?: string }) => React.ReactNode }> = {
+  specto: { chips: ["FFT / STFT", "Hann window", "RMS", "TFLite"], Visual: SpectoVisual },
+  "tender-classifier": {
+    chips: ["Structured outputs", "Tool calling", "Evidence checks", "Evals"],
+    Visual: TenderVisual,
+  },
+};
+
+export function FlagshipCard({ project, reverse = false }: { project: Project; reverse?: boolean }) {
   const shots = project.images ?? [];
+  const art = flagshipArt[project.slug] ?? flagshipArt.specto;
+  const Visual = art.Visual;
   return (
     <article className="glass relative overflow-hidden rounded-3xl">
       <div className="pointer-events-none absolute -right-24 -top-24 size-72 rounded-full bg-accent/20 blur-[90px]" />
 
-      <div className="grid lg:grid-cols-[1.15fr_1fr]">
-        <div className="relative min-h-[260px] border-b border-border lg:min-h-[460px] lg:border-b-0 lg:border-r">
-          <SpectoVisual className="absolute inset-0 size-full" />
+      <div className={cn("grid", reverse ? "lg:grid-cols-[1fr_1.15fr]" : "lg:grid-cols-[1.15fr_1fr]")}>
+        <div
+          className={cn(
+            "relative min-h-[260px] border-b border-border lg:min-h-[460px] lg:border-b-0",
+            reverse ? "lg:order-2 lg:border-l" : "lg:border-r",
+          )}
+        >
+          <Visual className="absolute inset-0 size-full" />
           <div className="absolute inset-0 bg-gradient-to-t from-bg/80 via-transparent to-transparent" />
           <div className="absolute left-4 top-4 flex flex-wrap gap-2">
-            {["FFT / STFT", "Hann window", "RMS", "TFLite"].map((c) => (
+            {art.chips.map((c) => (
               <span key={c} className="rounded-full bg-black/55 px-3 py-1 font-mono text-[11px] text-white/85 backdrop-blur">
                 {c}
               </span>
@@ -71,7 +89,7 @@ export function SpectoFlagship({ project }: { project: Project }) {
             <Image
               key={src}
               src={src}
-              alt={`Specto app screenshot ${i + 1}`}
+              alt={`${project.name} screenshot ${i + 1}`}
               width={260}
               height={560}
               className="h-72 w-auto shrink-0 rounded-xl border border-border object-cover"

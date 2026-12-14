@@ -12,6 +12,7 @@ import { Tag } from "@/components/ui/Tag";
 import { Button } from "@/components/ui/Button";
 import { ProjectVisual } from "@/components/projects/ProjectVisual";
 import { SpectoVisual } from "@/components/projects/SpectoVisual";
+import { TenderVisual } from "@/components/projects/TenderVisual";
 import { ProjectLinks } from "@/components/projects/ProjectLinks";
 
 type Params = { params: Promise<{ slug: string }> };
@@ -70,6 +71,8 @@ export default async function ProjectPage({ params }: Params) {
         <div className="relative mt-6 aspect-[16/8] overflow-hidden rounded-3xl border border-border">
           {p.slug === "specto" ? (
             <SpectoVisual className="absolute inset-0 size-full" />
+          ) : p.slug === "tender-classifier" ? (
+            <TenderVisual className="absolute inset-0 size-full" />
           ) : (
             <ProjectVisual slug={p.slug} className="absolute inset-0 size-full" />
           )}
