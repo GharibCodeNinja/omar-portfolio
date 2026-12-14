@@ -16,12 +16,12 @@ const T = "text-fg";
 
 const code: Seg[][] = [
   [["const ", K], ["omar", V], [" = {", T]],
-  [["  role", T], [": ", P], ['"Software Developer"', S], [",", P]],
+  [["  role", T], [": ", P], ['"Solutions Engineer @ PIS"', S], [",", P]],
   [["  degree", T], [": ", P], ['"Media Engineering Tech."', S], [",", P]],
   [["  university", T], [": ", P], ['"GUC, Cairo"', S], [",", P]],
   [["  stack", T], [": [", P], ['"Java"', S], [", ", P], ['"Python"', S], [", ", P], ['"Flutter"', S], [",", P]],
   [["    ", T], ['"Next.js"', S], [", ", P], ['"Unity"', S], ["],", P]],
-  [["  building", T], [": ", P], ['"real-time audio AI"', S], [",", P]],
+  [["  building", T], [": ", P], ['"AI agents"', S], [",", P]],
   [["  openTo", T], [": [", P], ['"Remote"', S], [", ", P], ['"Relocation"', S], ["],", P]],
   [["};", T]],
 ];

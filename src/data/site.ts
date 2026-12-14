@@ -26,10 +26,10 @@ export interface Project {
 export const site = {
   name: "Omar Gharib",
   shortName: "Omar Gharib",
-  title: "Media Engineering Technology Graduate | Software Developer",
-  headline: "Building software, intelligent applications, and digital experiences.",
+  title: "Solutions Engineer | AI & Full-Stack Developer",
+  headline: "Building AI agents, intelligent applications, and full-stack software.",
   intro:
-    "I'm a recent Media Engineering Technology graduate from GUC, passionate about software engineering, AI-powered applications, and full-stack development. I enjoy transforming complex problems into practical, well-designed solutions.",
+    "I'm a Solutions Engineer at PIS and an AI & full-stack developer. I design AI solutions for client companies, including RAG chatbots and AI agents, and build across the stack with Next.js, TypeScript, Python and the Gemini API. Media Engineering Technology graduate from GUC.",
   location: "Cairo, Egypt",
   copyrightYear: 2026, // update once a year
   url: "https://omar-portfolio-silk.vercel.app/", // TODO: replace with your real Vercel URL after deploying

@@ -9,16 +9,16 @@ const display = Bricolage_Grotesque({ subsets: ["latin"], variable: "--font-disp
 const jetbrains = JetBrains_Mono({ subsets: ["latin"], variable: "--font-jetbrains", display: "swap" });
 
 const description =
-  "Portfolio of Omar Ahmed Gharib, a Media Engineering Technology graduate and software developer building full-stack, AI, mobile, and interactive 3D applications.";
+  "Portfolio of Omar Ahmed Gharib, a Solutions Engineer and AI & full-stack developer building AI agents, RAG chatbots, full-stack web apps, and on-device AI mobile apps.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
-  title: { default: `${site.name} | Software Developer`, template: `%s | ${site.name}` },
+  title: { default: `${site.name} | Solutions Engineer & AI Developer`, template: `%s | ${site.name}` },
   description,
   keywords: ["Omar Ahmed Gharib", "software developer", "Flutter", "Next.js", "Java", "Unity", "AI", "Cairo", "GUC"],
   authors: [{ name: site.name }],
   openGraph: {
-    title: `${site.name} | Software Developer`,
+    title: `${site.name} | Solutions Engineer & AI Developer`,
     description,
     url: site.url,
     siteName: site.name,
