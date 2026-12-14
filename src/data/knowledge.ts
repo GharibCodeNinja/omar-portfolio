@@ -12,7 +12,7 @@ export const knowledge = `
 - Graduation year: 2026.
 - Military status: No remaining military duties.
 - Languages: Arabic (native/bilingual), English (full professional proficiency), German (A2 certified).
-- Current career stage: Recent graduate seeking software development opportunities.
+- Current role: Solutions Engineer at PIS (Proactive Integrated Solutions), Cairo, since September 2026.
 
 ## Professional Profile
 Omar is a Media Engineering Technology graduate from GUC with hands-on experience in software development, AI applications, full-stack web development, mobile development, database systems, and interactive applications.
@@ -127,6 +127,14 @@ These are target career areas, not necessarily roles he has held professionally.
 
 ## Professional Experience
 
+### Solutions Engineer — PIS (Proactive Integrated Solutions)
+- Location: Cairo, Egypt.
+- Duration: September 2026 to present.
+- Designs AI solutions for client companies' systems, including RAG chatbots and AI agents, from requirements to proposed architecture.
+- Runs direct client meetings to understand business workflows and translate them into practical technical solutions.
+- Manages client accounts and follow-ups, keeping solutions aligned with client needs after delivery.
+- Built the Tender Classifier AI agent for PIS's client 2B (see Projects).
+
 ### Software Developer Intern — Sportyano for Electronic and Digital Systems
 - Location: Giza, Egypt.
 - Duration: July 2024 to September 2024.
@@ -139,9 +147,28 @@ These are target career areas, not necessarily roles he has held professionally.
 - Strengthened practical skills in Python and Java.
 - Developed teamwork, problem-solving, and professional communication skills.
 
-This is Omar's documented professional internship experience. His other listed projects should be described as projects, not as paid employment.
+These are Omar's documented professional roles. The Tender Classifier was built in his Solutions Engineer role at PIS; his other listed projects should be described as projects, not as paid employment.
 
 ## Projects
+
+### Tender Classifier — AI Agent for Bid Triage (2026)
+Technologies: Python, Pydantic AI, Gemini API, FastAPI, Next.js, Tailwind CSS, Vercel, Vercel Blob, GitHub Actions, openpyxl.
+Live dashboard: https://tender-classifier.vercel.app
+Source code: https://github.com/GharibCodeNinja/tender-classifier-AI-AGENT
+
+Omar built this AI agent at PIS for a client, 2B. It triages incoming tenders (Arabic and English PDFs) end to end, with zero manual sorting.
+- Tenders are emailed to a shared inbox. A GitHub Actions schedule checks the inbox every 5 minutes, so each emailed tender appears on the dashboard automatically. Uploading a file from the dashboard also works.
+- A Pydantic AI agent on Gemini uses structured outputs and tool calling to classify each tender (for example IT infrastructure, cybersecurity, physical security, AI and data, software, telecom) and extract scope, items, dates, bonds and eligibility. A catalog-search tool checks requested items against the client's catalog.
+- Hallucination guard: every extracted fact must come with a verbatim quote from the tender. If a quote is not in the document, a validator rejects it and the agent retries automatically.
+- Routing is deterministic code, not an LLM decision: each category is owned by one person in a 30-person team, and low-confidence tenders go to the bid office.
+- An Excel questionnaire is filled automatically and emailed to the owner of that tender's category, together with a one-page summary.
+- Falls back to lighter models when the main model is busy, and is measured with evals against a rule-based baseline.
+- Deployed on Vercel: Next.js dashboard and FastAPI backend, with tenders and files stored in private Vercel Blob storage.
+- People at 2B still make every bid decision; the agent does the sorting and paperwork.
+
+What this demonstrates: production AI agent design, structured outputs, tool calling, output validation against hallucinations, evals, Python backends with FastAPI, Next.js dashboards, and deploying a full system.
+
+Tender Classifier is Omar's strongest AI agent project.
 
 ### 1. Specto — AI-Powered Mobile Audio Analyzer
 Technologies: Flutter, Dart, TensorFlow Lite, Digital Signal Processing.
@@ -289,10 +316,13 @@ Q: Is Omar a Computer Science graduate?
 A: No. His degree is in Media Engineering Technology, not Computer Science.
 
 Q: Does Omar have professional experience?
-A: Yes. He completed a Software Developer internship at Sportyano for Electronic and Digital Systems from July to September 2024.
+A: Yes. He has been a Solutions Engineer at PIS (Proactive Integrated Solutions) since September 2026, and he completed a Software Developer internship at Sportyano for Electronic and Digital Systems from July to September 2024.
+
+Q: Has Omar built an AI agent?
+A: Yes. The Tender Classifier, built at PIS for the client 2B, is an AI agent that reads emailed tenders, classifies them with Pydantic AI and Gemini, checks every extracted fact against the tender text, routes each one to the right person in a 30-person team, and emails them a filled Excel questionnaire. It is live at https://tender-classifier.vercel.app.
 
 Q: What is Omar's strongest AI-related project?
-A: Specto, an AI-powered mobile audio analyzer built with Flutter, Dart, TensorFlow Lite, and digital signal processing.
+A: For AI agents and LLMs, the Tender Classifier (Python, Pydantic AI, Gemini, FastAPI, Next.js). For on-device AI, Specto, a mobile audio analyzer built with Flutter, Dart, TensorFlow Lite, and digital signal processing.
 
 Q: Has Omar worked with RAG?
 A: His Oracle certification knowledge includes RAG, embeddings, semantic search, vector databases, and LangChain. Do not claim he has deployed a production RAG application unless additional evidence is provided.
@@ -301,7 +331,7 @@ Q: Does Omar know Flutter?
 A: Yes. He used Flutter and Dart to develop Specto, a cross-platform mobile audio analyzer.
 
 Q: Does Omar know React and Next.js?
-A: Both are listed in his technical skills. The CV does not specify a particular project in which he used them.
+A: Yes. He built the Tender Classifier dashboard and this portfolio with Next.js and React.
 
 Q: Does Omar know Node.js?
 A: Node.js is listed in his technical skills, but the documented project descriptions do not identify a specific Node.js project.
@@ -310,7 +340,7 @@ Q: Does Omar know Java?
 A: Yes. He developed two Java-based games and strengthened his Java skills during his internship.
 
 Q: Does Omar know Python?
-A: Yes. Python is listed among his programming languages, and he used and strengthened it during his internship.
+A: Yes. He built the Tender Classifier backend in Python (Pydantic AI, FastAPI), and he used and strengthened Python during his internship.
 
 Q: Does Omar have game development experience?
 A: Yes. His projects include two Java games, a 3D game written in C, and two Unity games built with C#.
@@ -322,7 +352,7 @@ Q: Does Omar have military duties remaining?
 A: No. He has no remaining military duties.
 
 Q: Is Omar a senior developer?
-A: His documented career stage is recent graduate with internship and project experience. No senior developer position is documented.
+A: No. He is a 2026 graduate working as a Solutions Engineer at PIS, with internship and project experience. No senior developer position is documented.
 
 Q: Is Omar available for remote work?
 A: His preferred work arrangements and current availability have not been explicitly confirmed in this knowledge base. Ask Omar or consult an updated profile rather than assuming.

@@ -10,6 +10,39 @@ export function ProjectVisual({ slug, className }: { slug: string; className?: s
   };
 
   switch (slug) {
+    case "tender-classifier":
+      return (
+        <svg {...common}>
+          <defs>
+            <radialGradient id={`${id}-glow`} cx="0.5" cy="0.5" r="0.6">
+              <stop offset="0" stopColor="#ee6f26" stopOpacity="0.35" />
+              <stop offset="1" stopColor="#0a0a0a" stopOpacity="0" />
+            </radialGradient>
+          </defs>
+          <rect width="400" height="240" fill="#0a0a0a" />
+          <rect width="400" height="240" fill={`url(#${id}-glow)`} />
+          {/* inbox */}
+          <rect x="22" y="92" width="62" height="46" rx="6" fill="#151515" stroke="#3a3a3a" />
+          <path d="M22 98l31 22 31-22" fill="none" stroke="#ee6f26" strokeWidth="2" />
+          <path d="M92 115h58" stroke="#ee6f26" strokeWidth="2" strokeDasharray="4 5" />
+          {/* tender document */}
+          <rect x="158" y="70" width="84" height="100" rx="8" fill="#151515" stroke="#ee6f26" strokeWidth="2" />
+          {[92, 106, 120, 134].map((y, i) => (
+            <rect key={y} x="172" y={y} width={i % 2 ? 40 : 56} height="5" rx="2.5" fill="#3a3a3a" />
+          ))}
+          <rect x="172" y="148" width="34" height="12" rx="6" fill="#ee6f26" />
+          {/* routes to category owners */}
+          {[50, 95, 140, 185].map((y, i) => (
+            <g key={y}>
+              <path d={`M250 120 C290 120 290 ${y} 330 ${y}`} fill="none" stroke={i === 1 ? "#ee6f26" : "#3a3a3a"} strokeWidth="2" />
+              <circle cx="350" cy={y} r="16" fill="#151515" stroke={i === 1 ? "#ee6f26" : "#3a3a3a"} strokeWidth="2" />
+              <circle cx="350" cy={y - 4} r="5" fill={i === 1 ? "#ee6f26" : "#555"} />
+              <path d={`M341 ${y + 9}a9 7 0 0 1 18 0`} fill={i === 1 ? "#ee6f26" : "#555"} />
+            </g>
+          ))}
+        </svg>
+      );
+
     case "rafiki":
       return (
         <svg {...common}>

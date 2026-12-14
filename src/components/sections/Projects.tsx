@@ -20,7 +20,7 @@ export function Projects() {
     <section id="projects" className="mx-auto max-w-6xl px-5 py-24 sm:px-8">
       <SectionHeading
         title="Projects"
-        subtitle="Real-time audio AI, a full-stack travel site, and games in Java, C and Unity. Each one has a case study with what I built and what I learned."
+        subtitle="A production AI agent, real-time audio AI, a full-stack travel site, and games in Java, C and Unity. Each one has a case study with what I built and what I learned."
       />
 
       <div role="group" aria-label="Filter projects" className="no-scrollbar -mx-5 mb-8 flex gap-2 overflow-x-auto px-5 sm:mx-0 sm:px-0">
